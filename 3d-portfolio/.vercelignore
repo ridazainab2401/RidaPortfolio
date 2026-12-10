@@ -1,0 +1,4 @@
+.tools/
+tmp/
+public/assets/projects/*/videos/*.mp4
+!public/assets/projects/*/videos/demo.mp4
