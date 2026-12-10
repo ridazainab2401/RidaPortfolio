@@ -52,12 +52,14 @@ function SceneSession({ maxDpr }: { maxDpr: number }) {
     if (status === "failed") bypassLoading();
   }, [status, bypassLoading]);
 
-  // A ready scene must not be failed by its loading deadline.
+  // Let visitors use the page while a slow connection finishes loading the
+  // keyboard. A deadline is not a rendering error: unmounting here cancels the
+  // load and permanently hides the main effect until the page is refreshed.
   useEffect(() => {
     if (status !== "loading") return;
-    const timeout = window.setTimeout(() => setSceneStatus("failed"), 20_000);
+    const timeout = window.setTimeout(bypassLoading, 20_000);
     return () => window.clearTimeout(timeout);
-  }, [status]);
+  }, [status, bypassLoading]);
 
   if (status === "idle" || status === "failed") return null;
   return (

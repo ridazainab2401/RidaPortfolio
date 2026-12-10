@@ -36,10 +36,10 @@ const HeroSection = () => {
       <div className="grid md:grid-cols-2">
         <div
           className={cn(
-            "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
+            "min-h-[700px] h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1 min-w-0",
             "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "px-6 pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
+            "px-6 pt-28 sm:pb-16 md:px-20 md:pt-28 md:pb-12 lg:px-24 xl:px-28"
           )}
         >
           <div className="flex flex-col w-full min-w-0">

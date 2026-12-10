@@ -7,7 +7,7 @@ const config = {
   keywords: ["Rida Zainab", "portfolio", "full-stack developer", "AI application developer", "NUST", "React", "Next.js", "TypeScript", "Python", "n8n", "SwiftStream", "AI Navigator", "Nexus", "AI Interview Coach"],
   author: "Rida Zainab",
   tagline: "Full-Stack & AI Developer",
-  bio: "Software Engineering student at NUST, building full-stack applications, integrating AI, and automating workflows.",
+  bio: "I build web applications that solve everyday problems — from tools that explain electricity bills to platforms that help people prepare for interviews. My work brings together full-stack development, AI, and cloud infrastructure.",
   education: "BS Software Engineering · NUST · 2023–2027",
   location: "Islamabad, Pakistan",
   email: "rzainab.bese23seecs@seecs.edu.pk",

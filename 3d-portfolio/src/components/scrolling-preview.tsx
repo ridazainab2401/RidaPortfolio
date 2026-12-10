@@ -9,7 +9,7 @@ const PAN_SPEED = 120;
 
 // A page only pans if it overflows the frame by at least this fraction of the
 // frame height. Anything shorter (landscape/square screenshots) is shown
-// "cover" instead, so any image looks right with no per-image config.
+// "contain" instead, so the full frame stays visible and centered.
 const MIN_SCROLL_OVERFLOW = 0.2;
 
 // Neutral wallpaper when a card has no `bg` (or it fails to load), so adding a
@@ -19,7 +19,7 @@ const FALLBACK_BG = "linear-gradient(135deg, #1e293b, #0f172a)";
 /**
  * Card preview: a screenshot floating over a wallpaper. Tall landing pages pan
  * on hover and smoothly return to top on mouse leave; normal (landscape/square)
- * screenshots are shown "cover", centered.
+ * screenshots are shown "contain", centered.
  */
 const ScrollingPreview = ({
   src,
@@ -111,10 +111,10 @@ const ScrollingPreview = ({
         hidden={!previewReady}
         style={{
           position: "absolute",
-          left: 22,
-          right: 22,
-          top: 20,
-          bottom: 0,
+          left: 16,
+          right: 16,
+          top: 16,
+          bottom: 16,
           overflow: "hidden",
           borderRadius: 10,
           boxShadow:
@@ -127,8 +127,8 @@ const ScrollingPreview = ({
             position: "absolute",
             inset: 0,
             backgroundImage: `url("${src}")`,
-            // Tall pages fill width and pan; normal images cover the frame.
-            backgroundSize: scrolls ? "100% auto" : "cover",
+            // Tall pages pan; landscape previews retain their full frame.
+            backgroundSize: scrolls ? "100% auto" : "contain",
             backgroundRepeat: "no-repeat",
             backgroundPosition: scrolls ? "50% 0%" : "center",
           }}

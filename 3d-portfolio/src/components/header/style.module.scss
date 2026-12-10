@@ -2,6 +2,8 @@
   z-index: 9;
   // background-color: hsl(var(--background) / .8);
   position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
   box-sizing: border-box;
   padding: 15px;
@@ -24,6 +26,8 @@
     font-size: 12px;
     font-weight: 400;
     position: relative;
+    min-height: 40px;
+    gap: 12px;
 
     p {
       margin: 0px;
@@ -32,8 +36,17 @@
     a {
       text-decoration: none;
       color: hsl(var(--foreground));
-      position: absolute;
-      left: 0;
+    }
+
+    .brand {
+      position: relative;
+      margin-right: auto;
+      flex-shrink: 0;
+      white-space: nowrap;
+      text-transform: none;
+      font-size: 16px;
+      font-weight: 600;
+      z-index: 1;
     }
 
     .shopContainer {

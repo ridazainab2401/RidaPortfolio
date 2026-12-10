@@ -29,7 +29,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
         "transition-colors delay-100 duration-500 ease-in z-[1000]"
       )}
       style={{
-        background: isActive ? "hsl(var(--background) / .8)" : "transparent",
+        background: "hsl(var(--background) / .85)",
         // backgroundImage:
         //   "linear-gradient(0deg, rgba(0, 0, 0, 0), rgb(0, 0, 0))",
       }}
@@ -52,10 +52,8 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
       >
       </div> */}
       <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <Link href="/" className="flex items-center justify-center">
-          <Button variant={"link"} className="text-md">
-            {config.author}
-          </Button>
+        <Link href="/" className={styles.brand}>
+          {config.author}
         </Link>
 
         <FunnyThemeToggle className="w-6 h-6 mr-4 hidden md:flex" />

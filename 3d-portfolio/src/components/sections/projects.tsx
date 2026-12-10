@@ -22,7 +22,7 @@ const ProjectsSection = () => {
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
       <SectionHeader id="projects" title="Projects" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
@@ -39,22 +39,23 @@ const ProjectCard = ({ project }: { project: Project }) => {
       <ResponsiveDialog>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
           <div
-            className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
-            style={{ aspectRatio: "3/2" }}
+            className="group relative w-full rounded-xl overflow-hidden border border-border bg-background/90"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onFocus={() => setIsHovered(true)}
             onBlur={() => setIsHovered(false)}
           >
             {/* Project screenshot floats over its matching background artwork. */}
-            <ScrollingPreview
+            <div className="relative aspect-video w-full">
+              <ScrollingPreview
               src={project.src}
               alt={project.title}
               bg={project.background}
               isHovered={isHovered}
-            />
-            <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
-              <div className="flex flex-col h-full items-start justify-end p-4">
+              />
+            </div>
+            <div className="relative w-full pointer-events-none z-10">
+              <div className="flex flex-col min-h-24 items-start justify-center gap-2 p-4 sm:p-5">
                 <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
                   {project.title}
                 </div>
@@ -143,7 +144,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                       playsInline
                       preload="metadata"
                       poster={project.src}
-                      className="w-full rounded-xl border border-border bg-black"
+                      className="block mx-auto w-full max-h-[65vh] object-contain rounded-xl border border-border bg-black"
                       aria-label={`${project.title} demo`}
                     >
                       <source src={project.video} />
